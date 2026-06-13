@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.python311/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+data/raw/
+data/processed/
+data/state/
+data/raw_html/social/f247/search-*.json
+outputs/
+models/
+*.log

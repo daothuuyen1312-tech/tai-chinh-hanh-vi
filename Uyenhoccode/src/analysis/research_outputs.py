@@ -126,8 +126,9 @@ def main() -> None:
         "negative_ratio", "news_sentiment", "social_sentiment", "comments", "views",
     ]
     descriptive_cols = [c for c in descriptive_cols if c in merged]
-    descriptive = merged[descriptive_cols].describe(percentiles=[.25, .5, .75]).T.reset_index().rename(columns={"index": "variable"})
-    correlation = merged[descriptive_cols].corr(numeric_only=True)
+    analysis_values = merged[descriptive_cols].replace([np.inf, -np.inf], np.nan)
+    descriptive = analysis_values.describe(percentiles=[.25, .5, .75]).T.reset_index().rename(columns={"index": "variable"})
+    correlation = analysis_values.corr(numeric_only=True)
 
     model_specs = [
         ("M1_Kiem_soat", ["volume_change_pct", "volatility_proxy"]),
@@ -162,16 +163,16 @@ def main() -> None:
 
     excel_path = available_output_path(OUTPUT_DIR / "excel" / "research_evidence.xlsx")
     with pd.ExcelWriter(excel_path, engine="openpyxl") as writer:
-        source_counts.to_excel(writer, "nguon_du_lieu", index=False)
-        year_counts.to_excel(writer, "du_lieu_theo_nam", index=False)
-        label_counts.to_excel(writer, "phan_bo_nhan", index=False)
-        interaction_coverage.to_excel(writer, "do_phu_tuong_tac", index=False)
-        descriptive.to_excel(writer, "thong_ke_mo_ta", index=False)
-        correlation.to_excel(writer, "tuong_quan")
-        model_summary.to_excel(writer, "tong_hop_mo_hinh", index=False)
-        regressions.to_excel(writer, "he_so_hoi_quy", index=False)
-        event_comparison.to_excel(writer, "so_sanh_ngay", index=False)
-        merged.to_excel(writer, "du_lieu_ghep", index=False)
+        source_counts.to_excel(writer, sheet_name="nguon_du_lieu", index=False)
+        year_counts.to_excel(writer, sheet_name="du_lieu_theo_nam", index=False)
+        label_counts.to_excel(writer, sheet_name="phan_bo_nhan", index=False)
+        interaction_coverage.to_excel(writer, sheet_name="do_phu_tuong_tac", index=False)
+        descriptive.to_excel(writer, sheet_name="thong_ke_mo_ta", index=False)
+        correlation.to_excel(writer, sheet_name="tuong_quan")
+        model_summary.to_excel(writer, sheet_name="tong_hop_mo_hinh", index=False)
+        regressions.to_excel(writer, sheet_name="he_so_hoi_quy", index=False)
+        event_comparison.to_excel(writer, sheet_name="so_sanh_ngay", index=False)
+        merged.to_excel(writer, sheet_name="du_lieu_ghep", index=False)
 
     evidence_dir = OUTPUT_DIR / "evidence"
     evidence_dir.mkdir(parents=True, exist_ok=True)
@@ -202,7 +203,7 @@ def main() -> None:
             f"Nen tang: {platform.platform()}",
             f"So bai: {len(articles)}; news={metadata['news_rows']}; social={metadata['social_rows']}",
             f"So phien giao dich: {len(prices)}",
-            "Thu vien: pandas, numpy, statsmodels (OLS voi sai so chuan HAC/Newey-West), python-docx, matplotlib, seaborn.",
+            "Thu vien: pandas, numpy, statsmodels (OLS voi sai so chuan HAC/Newey-West), matplotlib, seaborn.",
             "Sentiment trong lan chay nay: cham diem bang tu dien va quy tac tai chinh.",
         ]), encoding="utf-8"
     )

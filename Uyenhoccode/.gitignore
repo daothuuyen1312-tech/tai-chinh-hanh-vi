@@ -9,6 +9,7 @@ venv/
 data/raw/
 data/processed/
 data/state/
+data/raw_html/social/f247/search-*.json
 outputs/
 models/
 *.log

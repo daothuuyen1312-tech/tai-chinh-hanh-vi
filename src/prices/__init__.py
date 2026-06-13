@@ -1,0 +1,1 @@
+"""HSG price data helpers."""

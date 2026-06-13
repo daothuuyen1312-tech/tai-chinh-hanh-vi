@@ -1,11 +1,14 @@
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = PROJECT_ROOT / "data"
 OUTPUT_DIR = PROJECT_ROOT / "outputs"
+
+DATA_START_DATE = date(2016, 1, 1)
+DATA_END_DATE = date(2026, 12, 31)
 
 ARTICLE_COLUMNS = [
     "source_type",
@@ -35,8 +38,8 @@ def ensure_dirs() -> None:
         DATA_DIR / "state",
         OUTPUT_DIR / "excel",
         OUTPUT_DIR / "charts",
-        OUTPUT_DIR / "report",
         OUTPUT_DIR / "evidence",
+        OUTPUT_DIR / "models",
     ]:
         path.mkdir(parents=True, exist_ok=True)
 

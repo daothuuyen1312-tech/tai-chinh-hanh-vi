@@ -22,6 +22,10 @@ def read_article_csv(path: Path) -> pd.DataFrame:
 def merge_articles() -> pd.DataFrame:
     ensure_dirs()
     paths = sorted((DATA_DIR / "raw").rglob("*.csv"))
+    split_f319 = DATA_DIR / "raw" / "social" / "f319_posts.csv"
+    if split_f319.exists():
+        aggregate_f319 = (DATA_DIR / "raw" / "social" / "f319.csv").resolve()
+        paths = [path for path in paths if path.resolve() != aggregate_f319]
     manual = DATA_DIR / "manual" / "manual_articles_template.csv"
     if manual.exists():
         paths.append(manual)
